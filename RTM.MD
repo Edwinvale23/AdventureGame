@@ -5,7 +5,7 @@ All tests are in `tests/AdventureGame.Tests`. Status "Done" means the code exist
 
 | Requirement ID | Status | Evidence (Component, Artifact, Source File) | Notes |
 |---|---|---|---|
-| AGB-FR-001 | Done | `Room.cs`, `Program.cs` (dungeon built in `Main`); `RoomTests.cs` | 8 rooms: Entrance, Gallery, Archive, Storage, Pantry, Workshop, Inner Hall. |
+| AGB-FR-001 | Done | `Room.cs`, `Program.cs` (dungeon built in `Main`); `RoomTests.cs` | 7 rooms: Entrance, Gallery, Archive, Storage, Pantry, Workshop, Inner Hall. |
 | AGB-FR-002 | Done | `Program.ShowRoom`, `LookCommand.cs`; `GrueCommandTests.cs` | Shows description, exits, items, doors, mechanisms, creatures and container. |
 | AGB-FR-003 | Done | `Player.TryMove`, `GoCommand.cs`, `Door.cs`; `PlayerTests.cs`, `DoorTests.cs` | A closed door blocks movement until opened. |
 | AGB-FR-004 | Done | `Player.TryMove`; `PlayerTests.cs` (`TryMove_MissingExitPreservesLocation`, `TryMove_UnsupportedDirectionPreservesLocation`) | Player stays in the room and gets a message. |
