@@ -425,6 +425,54 @@ public class GrueCommandTests
 	}
 
 	[Fact]
+	public void WoodenDoor_ClosedButUnlockedOpensWithoutAKey()
+	{
+		string output = Play(
+			"GO EAST", "TAKE LAMP", "USE LAMP", "GO NORTH", "TAKE IRON KEY",
+			"GO SOUTH", "OPEN IRON DOOR", "GO EAST", "GO EAST", "OPEN WOODEN DOOR",
+			"GO EAST", "GO WEST", "GO EAST", "QUIT");
+
+		int blocked = output.IndexOf("The Wooden Door is closed. You cannot pass.", StringComparison.Ordinal);
+		int opened = output.IndexOf("You open the Wooden Door.", StringComparison.Ordinal);
+		int entered = output.IndexOf("You move EAST to Pantry.", StringComparison.Ordinal);
+		Assert.True(blocked >= 0);
+		Assert.True(opened > blocked);
+		Assert.True(entered > opened);
+		Assert.Equal(2, CountOccurrences(output, "You move EAST to Pantry."));
+		Assert.DoesNotContain("The Wooden Door is locked.", output);
+	}
+
+	[Fact]
+	public void Map_ShowsVisitedRoomsAndIsFatalInDarknessWhenUnsafe()
+	{
+		string lit = Play("GO EAST", "MAP", "QUIT");
+		Assert.Contains("[Entrance]-----", lit);
+		Assert.Contains("[*Gallery]", lit);
+
+		string fatal = Play("GO EAST", "GO NORTH", "MAP", "QUIT");
+		Assert.Contains("A Grue devours you.", fatal);
+		Assert.DoesNotContain("Dungeon map", fatal);
+
+		string malformed = Play("GO EAST", "GO NORTH", "MAP NOW", "GO SOUTH", "QUIT");
+		Assert.Contains("MAP takes no arguments.", malformed);
+		Assert.DoesNotContain("A Grue devours you.", malformed);
+	}
+
+	private static int CountOccurrences(string text, string value)
+	{
+		int count = 0;
+		int index = text.IndexOf(value, StringComparison.Ordinal);
+
+		while (index >= 0)
+		{
+			count++;
+			index = text.IndexOf(value, index + value.Length, StringComparison.Ordinal);
+		}
+
+		return count;
+	}
+
+	[Fact]
 	public void Treasure_OpeningWithoutTakeDoesNotWin()
 	{
 		string output = Play(

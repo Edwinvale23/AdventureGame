@@ -16,11 +16,13 @@ public class Program
 		Room storage = new Room("Storage", "A small storeroom with stacked wooden crates.");
 		Room workshop = new Room("Workshop", "A quiet workshop lined with tools and benches.");
 		Room innerHall = new Room("Inner Hall", "A quiet hall behind the workshop.");
+		Room pantry = new Room("Pantry", "A cramped pantry that smells of old grain.");
 
 		entrance.Connect(EAST, gallery);
 		gallery.Connect(NORTH, archive);
 		gallery.Connect(EAST, storage);
 		workshop.Connect(EAST, innerHall);
+		storage.Connect(EAST, pantry);
 
 		Item oldCoin = new Item("Old Coin", "A tarnished coin stamped with a forgotten crest.");
 		Item copperRing = new Item("Copper Ring", "A small ring with a dull copper finish.");
@@ -28,6 +30,7 @@ public class Program
 		Lamp lamp = new Lamp("Lamp", "A sturdy oil lamp with a metal switch.");
 		Item ironKey = new Item("Iron Key", "A cold iron key with a square bow.");
 		Door ironDoor = new Door("Iron Door", ironKey);
+		Door woodenDoor = new Door("Wooden Door");
 		Lever lever = new Lever("Lever", storage, workshop, NORTH);
 		Goblin goblin = new Goblin("Goblin", EAST);
 		Weapon weapon = new Weapon("Weapon", "A balanced sword suited to fighting a Goblin.");
@@ -42,6 +45,7 @@ public class Program
 		archive.PlaceItem(brassToken);
 		archive.PlaceItem(ironKey);
 		gallery.AttachDoor(EAST, ironDoor);
+		storage.AttachDoor(EAST, woodenDoor);
 		storage.PlaceInteractable(lever);
 		workshop.PlaceGoblin(goblin);
 		storage.PlaceItem(weapon);
@@ -60,13 +64,14 @@ public class Program
 			new InventoryCommand(),
 			new UseCommand(),
 			new OpenCommand(),
-			new InteractCommand()
+			new InteractCommand(),
+			new MapCommand()
 		};
 
 		Console.WriteLine("Adventure Game — Treasure and Victory");
 		Console.WriteLine($"Commands: {GO} <direction>, {LOOK}, {TAKE} <item name>, " +
 			$"{DROP} <item name>, {USE} <item name>, {OPEN} <object name>, " +
-			$"{INTERACT} <object name>, {INVENTORY}, {QUIT}.");
+			$"{INTERACT} <object name>, {INVENTORY}, {MAP}, {QUIT}.");
 
 		ShowRoom(player);
 
@@ -79,7 +84,7 @@ public class Program
 			{
 				Console.WriteLine($"Enter {GO} <direction>, {LOOK}, {TAKE} <item name>, " +
 					$"{DROP} <item name>, {USE} <item name>, {OPEN} <object name>, " +
-					$"{INTERACT} <object name>, {INVENTORY}, or {QUIT}.");
+					$"{INTERACT} <object name>, {INVENTORY}, {MAP}, or {QUIT}.");
 				continue;
 			}
 
@@ -105,7 +110,7 @@ public class Program
 			{
 				Console.WriteLine($"Unknown command. Use {GO} <direction>, {LOOK}, {TAKE} <item name>, " +
 					$"{DROP} <item name>, {USE} <item name>, {OPEN} <object name>, " +
-					$"{INTERACT} <object name>, {INVENTORY}, or {QUIT}.");
+					$"{INTERACT} <object name>, {INVENTORY}, {MAP}, or {QUIT}.");
 				continue;
 			}
 

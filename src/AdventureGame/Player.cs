@@ -28,9 +28,14 @@ public class Player
 
 	public IReadOnlyList<Item> Inventory => _inventory.AsReadOnly();
 
+	private readonly HashSet<Room> _visitedRooms = new HashSet<Room>();
+
+	public IReadOnlyCollection<Room> VisitedRooms => _visitedRooms;
+
 	public Player(Room startingRoom)
 	{
 		CurrentRoom = startingRoom ?? throw new ArgumentNullException(nameof(startingRoom));
+		_visitedRooms.Add(startingRoom);
 	}
 
 	public Item? FindItem(string itemName)
@@ -150,6 +155,7 @@ public class Player
 
 		ReturnDirection = Room.GetReciprocalDirection(direction);
 		CurrentRoom = destination;
+		_visitedRooms.Add(destination);
 		message = $"You move {direction} to {CurrentRoom.Name}.";
 		return true;
 	}
