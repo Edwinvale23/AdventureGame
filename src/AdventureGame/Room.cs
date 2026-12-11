@@ -19,10 +19,18 @@ public class Room
 
 	public IReadOnlyList<Item> Items => _items.AsReadOnly();
 
-	public Room(string name, string description)
+	public bool IsLit { get; }
+
+	public Room(string name, string description) : this(name, description, true)
+	{
+
+	}
+
+	public Room(string name, string description, bool isLit)
 	{
 		Name = name;
 		Description = description;
+		IsLit = isLit;
 	}
 
 	public void PlaceItem(Item item)
