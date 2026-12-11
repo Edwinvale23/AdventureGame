@@ -10,7 +10,7 @@ A text-based dungeon game written in C# (.NET 10) for the COMP2400 capstone. The
 ## Clone, build, test and run
 
 ```cmd
-git clone "https://github.com/<your-username>/AdventureGame.git"
+git clone "https://github.com/Edwinvale23/AdventureGame.git"
 cd AdventureGame
 dotnet restore
 dotnet build
